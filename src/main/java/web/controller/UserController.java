@@ -36,7 +36,7 @@ public class UserController {
         return "users";
     }
 
-    @GetMapping("/form")
+    @GetMapping("/new")
     public String showNewUserForm(Model model) {
         model.addAttribute("user", new User());
         return "form";
@@ -53,7 +53,7 @@ public class UserController {
         return "redirect:/users";
     }
 
-    @GetMapping("/form")
+    @GetMapping("/edit")
     public String showEditForm(@RequestParam("id") Long id, Model model) {
         User user = userService.getUserById(id);
 
