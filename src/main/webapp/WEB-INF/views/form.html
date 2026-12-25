@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+
+    <title th:text="${user.id == null} ? 'Add user' : 'Edit user'"></title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<h1 th:text="${user.id == null} ? 'Add user' : 'Edit user'"></h1>
+
+<form th:action="${user.id == null} ? @{/users} : @{/users/update}"
+      th:object="${user}"
+      method="post">
+
+    <input type="hidden" th:if="${user.id != null}" th:field="*{id}">
+
+    <p>
+        <label>First name:</label>
+        <input type="text" th:field="*{firstName}">
+        <span th:errors="*{firstName}"></span>
+    </p>
+
+    <p>
+        <label>Last name:</label>
+        <input type="text" th:field="*{lastName}">
+        <span th:errors="*{lastName}"></span>
+    </p>
+
+    <p>
+        <label>Date of birth:</label>
+        <input type="date"
+               th:field="*{birthDate}"
+               th:attr="min=${minBirthDate},max=${maxBirthDate}"
+               required>
+        <span th:errors="*{birthDate}"></span>
+    </p>
+
+    <p>
+        <label>Sex:</label>
+        <select id="sex" th:field="*{sex}">
+            <option value="MALE">Male</option>
+            <option value="FEMALE">Female</option>
+        </select>
+        <span th:errors="*{sex}"></span>
+    </p>
+
+    <p id="penisLengthGroup" hidden>
+        <label>Penis length (cm):</label>
+        <input id="penisLengthCm"
+               type="number"
+               th:field="*{penisLengthCm}"
+               min="0" max="999.9" step="0.1">
+        <span th:errors="*{penisLengthCm}"></span>
+    </p>
+
+    <p>
+        <label>Email:</label>
+        <input type="email" th:field="*{email}">
+        <span th:errors="*{email}"></span>
+    </p>
+
+    <button class="btn"
+            type="submit"
+            th:text="${user.id == null} ? 'Save' : 'Update'">
+    </button>
+
+</form>
+
+<a class="btn" th:href="@{/users}">Back to users</a>
+
+<script th:src="@{/js/user-form.js}"></script>
+
+</body>
+</html>
