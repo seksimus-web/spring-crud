@@ -2,11 +2,13 @@ package web.controller;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 import web.model.User;
 import web.service.UserService;
-import java.time.LocalDate;
 
+import javax.validation.Valid;
+import java.time.LocalDate;
 import java.util.List;
 
 @Controller
@@ -41,7 +43,12 @@ public class UserController {
     }
 
     @PostMapping
-    public String saveUser(@ModelAttribute("user") User user) {
+    public String saveUser (
+            @Valid @ModelAttribute("user") User user,
+                BindingResult bindingResult) {
+        if (bindingResult.hasErrors()) {
+            return "new";
+        }
         userService.saveUser(user);
         return "redirect:/users";
     }
@@ -49,12 +56,28 @@ public class UserController {
     @GetMapping("/edit")
     public String showEditForm(@RequestParam("id") Long id, Model model) {
         User user = userService.getUserById(id);
+
+        if (user == null) {
+            return "redirect:/users";
+        }
         model.addAttribute("user", user);
         return "edit";
     }
 
     @PostMapping("/update")
-    public String updateUser(@ModelAttribute("user") User user) {
+    public String updateUser(
+            @Valid @ModelAttribute("user") User user,
+            BindingResult bindingResult) {
+
+        if (user.getId() == null ||
+                userService.getUserById(user.getId()) == null) {
+            return "redirect:/users";
+        }
+
+        if (bindingResult.hasErrors()) {
+            return "edit";
+        }
+
         userService.updateUser(user);
         return "redirect:/users";
     }

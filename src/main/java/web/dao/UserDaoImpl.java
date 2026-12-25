@@ -21,8 +21,7 @@ public class UserDaoImpl implements UserDao{
 
     @Override
     public User getUserById(Long id) {
-        User query = entityManager.find(User.class, id);
-        return query;
+        return entityManager.find(User.class, id);
     }
 
     @Override
