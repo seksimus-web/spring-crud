@@ -36,7 +36,7 @@ public class UserController {
         return "users";
     }
 
-    @GetMapping("/new")
+    @GetMapping("/form")
     public String showNewUserForm(Model model) {
         model.addAttribute("user", new User());
         return "new";
@@ -47,13 +47,13 @@ public class UserController {
             @Valid @ModelAttribute("user") User user,
                 BindingResult bindingResult) {
         if (bindingResult.hasErrors()) {
-            return "new";
+            return "form";
         }
         userService.saveUser(user);
         return "redirect:/users";
     }
 
-    @GetMapping("/edit")
+    @GetMapping("/form")
     public String showEditForm(@RequestParam("id") Long id, Model model) {
         User user = userService.getUserById(id);
 
@@ -61,7 +61,7 @@ public class UserController {
             return "redirect:/users";
         }
         model.addAttribute("user", user);
-        return "edit";
+        return "form";
     }
 
     @PostMapping("/update")
@@ -75,7 +75,7 @@ public class UserController {
         }
 
         if (bindingResult.hasErrors()) {
-            return "edit";
+            return "form";
         }
 
         userService.updateUser(user);
